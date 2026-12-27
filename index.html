@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flashcards Interativos</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            min-height: 100vh;
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
@@ -27,7 +32,7 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            margin: 20px;
+            margin: 20px 0;
         }
 
         .card {
@@ -35,8 +40,12 @@
             border: 1px solid #ddd;
             border-radius: 8px;
             width: 250px;
-            height: 150px;
+            min-height: 150px;
             margin: 10px;
+            padding: 16px;
+            font: inherit;
+            color: #222;
+            text-align: center;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -46,6 +55,11 @@
 
         .card:hover {
             transform: scale(1.05);
+        }
+
+        .card:focus-visible {
+            outline: 3px solid #222;
+            outline-offset: 3px;
         }
 
         .flipped {
@@ -69,7 +83,7 @@
     </header>
 
     <main>
-        <div id="flashcards">
+        <div id="flashcards" aria-live="polite">
             <!-- Flashcards serão adicionados aqui dinamicamente -->
         </div>
     </main>
@@ -88,7 +102,8 @@
         const container = document.getElementById('flashcards');
 
         cards.forEach(card => {
-            const cardElement = document.createElement('div');
+            const cardElement = document.createElement('button');
+            cardElement.type = 'button';
             cardElement.classList.add('card');
             cardElement.textContent = card.question;
 

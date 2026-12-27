@@ -32,18 +32,28 @@ Para incluir um cartão, basta acrescentar uma linha à lista:
 | Conteúdo em uma lista, separado da montagem | Dá para mudar as perguntas sem mexer no HTML |
 | Uma classe CSS para indicar o estado | A mesma classe define a cor e qual texto aparece |
 | Troca de cor em vez de giro 3D | O código fica mais simples, e a cor mostra o que já foi virado |
+| Cartões feitos com `button` | Funcionam com mouse, toque e teclado (Tab, Enter e Espaço) |
 | Cartões com `flex-wrap` | Eles ficam lado a lado no computador e empilhados no celular |
+
+## Correções feitas
+
+A primeira versão tinha quatro problemas, já resolvidos:
+
+| Problema | Solução |
+|---|---|
+| Os cartões só respondiam a clique ou toque | As `div` viraram botões, com contorno visível ao navegar pelo teclado |
+| O cabeçalho e o rodapé criavam rolagem lateral | `box-sizing: border-box` inclui o espaço interno na largura |
+| As respostas encostavam nas bordas do cartão | Espaço interno de 16 px e texto centralizado |
+| O rodapé ficava solto em telas altas | A página ocupa no mínimo a altura da tela |
+
+Testado em larguras de 320 a 1440 px, com mouse e teclado.
 
 ## Limitações conhecidas
 
-- Os cartões só respondem a clique ou toque. Falta uso pelo teclado e por leitores de tela.
-- O cabeçalho e o rodapé passam 20 px da largura da tela e criam uma rolagem lateral.
-- As respostas encostam nas bordas do cartão.
-- Em telas altas, o rodapé não fica preso ao fim da página.
 - Os cartões virados voltam ao início quando a página é recarregada.
+- Ainda não houve teste com leitor de tela.
 
 ## Próximos passos
 
-- Trocar as `div` dos cartões por botões.
-- Corrigir a largura do cabeçalho e do rodapé e o espaço interno dos cartões.
 - Acrescentar mais perguntas.
+- Guardar quais cartões já foram virados.
